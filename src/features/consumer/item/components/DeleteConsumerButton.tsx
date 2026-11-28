@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import { useDeleteConsumer } from '@/api/orval/generated/endpoints/consumer';
+import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import { invalidateConsumerQueries } from '@/features/consumer/shared/utils/invalidateConsumerQueries';
 import Button from '@/features/shared/components/atoms/Button';
 import Message from '@/features/shared/components/atoms/Message';
@@ -26,7 +27,7 @@ function DeleteConsumerButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateConsumerQueries(id))
+                .then(() => Promise.all([invalidateConsumerQueries(), invalidateBillQueries()]))
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/consumers'));
