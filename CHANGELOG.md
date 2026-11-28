@@ -1,3 +1,21 @@
+## [1.23.0](https://github.com/mohammaDJ23/expense-web/compare/v1.22.0...v1.23.0) (2026-11-28)
+
+### ✨ Features
+
+- add the update page of consumer ([8f6e1b2](https://github.com/mohammaDJ23/expense-web/commit/8f6e1b2ffaf259c32f17d8f295a33ff904ae08a8))
+- add the update page of consumer ([67956f2](https://github.com/mohammaDJ23/expense-web/commit/67956f251a7dbf2756e1c75f7bd7f5636e4ea8f4))
+
+### 🔧 Improvements
+
+- throw an error for min length ([68ea9a8](https://github.com/mohammaDJ23/expense-web/commit/68ea9a8bfa3fb5bf0bb3a0dd00cf3964bf66ecfb))
+
+### 🔧 Chores
+
+- ignore some vulnerabilities ([2597d76](https://github.com/mohammaDJ23/expense-web/commit/2597d7667cefc9bd913c54e0e4f49802bd3ba80c))
+- invalidate the queries based on the predicate ([986ba7e](https://github.com/mohammaDJ23/expense-web/commit/986ba7eae282e4d9bb0b5881e00f46fc1a0003ca))
+- invalidate the queries based on the predicate ([92726d4](https://github.com/mohammaDJ23/expense-web/commit/92726d4fb050d45dc86a9be84a3d2846c1a0f66c))
+- use span instead of p ([09d324b](https://github.com/mohammaDJ23/expense-web/commit/09d324b43584f515412de3a485047113f583fe1b))
+
 ## [1.22.0](https://github.com/mohammaDJ23/expense-web/compare/v1.21.0...v1.22.0) (2026-11-28)
 
 ### ✨ Features
