@@ -34,7 +34,7 @@ function Content(): ReactNode {
         return (
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 20 }).map((_, index) => (
-                    <Skeleton key={index} className="min-h-38 w-full" />
+                    <Skeleton key={index} className="min-h-[56.5px] w-full" />
                 ))}
             </div>
         );
