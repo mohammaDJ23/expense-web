@@ -61,16 +61,12 @@ function Content(): ReactNode {
 
     if (request.isLoading) {
         return (
-            <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-4">
-                    <Skeleton className="min-h-6 w-full max-w-xl" />
-                </div>
-                <div className="flex flex-col gap-4">
-                    <Skeleton className="min-h-6 w-full max-w-sm" />
-                    <Skeleton className="min-h-6 w-full max-w-md" />
-                    <Skeleton className="min-h-6 w-full max-w-xs" />
-                    <Skeleton className="min-h-6 w-full max-w-lg" />
-                </div>
+            <div className="flex flex-col gap-4">
+                <Skeleton className="min-h-[56.5px] w-full" />
+                <Skeleton className="min-h-[57.8px] w-full" />
+                <Skeleton className="min-h-[167.39px] w-full" />
+                <Skeleton className="min-h-[137.39px] w-full" />
+                <Skeleton className="min-h-[69.8pxpx] w-full" />
             </div>
         );
     }
