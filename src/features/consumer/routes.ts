@@ -2,6 +2,7 @@ import { authenticatedMiddleware } from '@/app/routes/middlewares/authenticatedM
 import { createRoute } from '@/features/consumer/create/route';
 import { itemRoute } from '@/features/consumer/item/route';
 import { listRoute } from '@/features/consumer/list/route';
+import { updateRoute } from '@/features/consumer/update/route';
 
 import type { RouteObject } from 'react-router';
 
@@ -13,5 +14,5 @@ export const consumerRoutes: RouteObject = {
 
         return { Component: Page };
     },
-    children: [listRoute, createRoute, itemRoute],
+    children: [listRoute, createRoute, updateRoute, itemRoute],
 };
