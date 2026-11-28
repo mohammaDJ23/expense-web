@@ -1,3 +1,14 @@
+## [1.25.0](https://github.com/mohammaDJ23/expense-web/compare/v1.24.0...v1.25.0) (2026-11-28)
+
+### ✨ Features
+
+- add the reciver update page ([c6449a6](https://github.com/mohammaDJ23/expense-web/commit/c6449a663966712b4f9b64f6d5c882b64d415748))
+
+### 🔧 Chores
+
+- delete the config files of trivy ([0be90d1](https://github.com/mohammaDJ23/expense-web/commit/0be90d1cb3f8f8f3a72051afb9462ec85e2af7d0))
+- update libxml2 ([05368ba](https://github.com/mohammaDJ23/expense-web/commit/05368ba5027cb75a8007b786918d6dbf84a86604))
+
 ## [1.24.0](https://github.com/mohammaDJ23/expense-web/compare/v1.23.0...v1.24.0) (2026-11-28)
 
 ### ✨ Features
