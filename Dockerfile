@@ -55,12 +55,9 @@ RUN pnpm run build && \
     CI=true pnpm prune --production && \
     rm -rf src
 
-FROM nginx:1.27-alpine AS production
+FROM nginx:stable-alpine3.24 AS production
 
-RUN apk update && \
-    apk upgrade --no-cache libxml2>=2.13.9-r2 && \
-    apk upgrade --available --no-cache && \
-    rm -rf /var/cache/apk/*
+RUN apk upgrade --no-cache
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /usr/src/app/dist /usr/share/nginx/html
