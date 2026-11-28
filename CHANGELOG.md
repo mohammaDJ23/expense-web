@@ -1,3 +1,9 @@
+## [1.24.0](https://github.com/mohammaDJ23/expense-web/compare/v1.23.0...v1.24.0) (2026-11-28)
+
+### ✨ Features
+
+- add the location update ([9155994](https://github.com/mohammaDJ23/expense-web/commit/9155994ebbee882a7883efa9aec8ad74b5c2128d))
+
 ## [1.23.0](https://github.com/mohammaDJ23/expense-web/compare/v1.22.0...v1.23.0) (2026-11-28)
 
 ### ✨ Features
