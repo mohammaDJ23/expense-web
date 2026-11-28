@@ -128,9 +128,10 @@ function Content(): ReactElement {
                 <Button fullWidth onClick={onGoogleLoginClick} variant="secondary">
                     Continue with Google
                 </Button>
-                <Typography className="text-center text-text-muted">
+                <Typography className="text-center text-text-muted flex items-center justify-center gap-2">
                     Don't have an account?{' '}
                     <Typography
+                        as="span"
                         className="text-primary cursor-pointer inline-block"
                         onClick={onSignupClick}
                     >
