@@ -118,8 +118,8 @@ function Content(): ReactElement {
                     <Message message={localSignupErrorMessage} variant="error" />
                 </form>
             </div>
-            <Typography className="text-center text-text-muted">
-                Already have an account?{' '}
+            <Typography className="text-center text-text-muted flex items-center justify-center gap-2">
+                Already have an account?
                 <Typography
                     as="span"
                     className="text-primary cursor-pointer inline-block"
