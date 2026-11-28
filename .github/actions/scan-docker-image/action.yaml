@@ -22,6 +22,7 @@ runs:
               exit-code: 1
               severity: CRITICAL,HIGH
               ignore-unfixed: true
+              trivy-config: trivy.yaml
               scanners: 'vuln,secret,misconfig'
               skip-dirs: /usr/local/lib/node_modules/npm
 
