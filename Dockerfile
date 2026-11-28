@@ -4,7 +4,8 @@ ENV COREPACK_INTEGRITY_KEYS=0
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 RUN apk update && \
-    apk upgrade --available && \
+    apk upgrade --no-cache libxml2>=2.13.9-r2 && \
+    apk upgrade --available --no-cache && \
     addgroup -g 1001 -S nodejs && \
     adduser -S expense-web -u 1001 -G nodejs && \
     mkdir -p /usr/src/app && \
