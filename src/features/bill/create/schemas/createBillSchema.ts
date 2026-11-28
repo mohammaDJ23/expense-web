@@ -11,7 +11,7 @@ export const createBillSchema = z.object({
     purchasedAt: dateSchema,
     receiverId: idSchema,
     locationId: idSchema,
-    consumerIds: z.array(idSchema),
+    consumerIds: z.array(idSchema).min(1, 'Insert at leaset one consumer'),
 });
 
 export type TCreateBillSchema = z.infer<typeof createBillSchema>;
