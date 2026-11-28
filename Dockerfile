@@ -4,7 +4,6 @@ ENV COREPACK_INTEGRITY_KEYS=0
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 RUN apk update && \
-    apk upgrade --no-cache libxml2>=2.13.9-r2 && \
     apk upgrade --available --no-cache && \
     addgroup -g 1001 -S nodejs && \
     adduser -S expense-web -u 1001 -G nodejs && \
@@ -58,7 +57,9 @@ RUN pnpm run build && \
 
 FROM nginx:1.27-alpine AS production
 
-RUN apk update && apk upgrade --available && \
+RUN apk update && \
+    apk upgrade --no-cache libxml2>=2.13.9-r2 && \
+    apk upgrade --available --no-cache && \
     rm -rf /var/cache/apk/*
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
