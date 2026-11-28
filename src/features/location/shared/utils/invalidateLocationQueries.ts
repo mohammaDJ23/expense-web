@@ -1,18 +1,15 @@
-import {
-    getFindLocationListQueryKey,
-    getFindLocationQueryKey,
-    getFindTotalLocationsQueryKey,
-    getSearchLocationsQueryKey,
-} from '@/api/orval/generated/endpoints/location';
-import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { queryClient } from '@/app/providers/QueryProvider';
 
-export function invalidateLocationQueries(id?: string) {
-    return Promise.all([
-        queryClient.invalidateQueries({ queryKey: getFindLocationListQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getFindTotalLocationsQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getSearchLocationsQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
-        id && queryClient.invalidateQueries({ queryKey: getFindLocationQueryKey(id) }),
-    ]);
+const LOCATION_API_PATH = '/v1/api/locations';
+
+export function invalidateLocationQueries() {
+    return queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => {
+            const key = queryKey[0];
+            return (
+                typeof key === 'string' &&
+                (key === LOCATION_API_PATH || key.startsWith(LOCATION_API_PATH))
+            );
+        },
+    });
 }

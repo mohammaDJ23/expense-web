@@ -26,7 +26,7 @@ function DeleteReceiverButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateReceiverQueries(id))
+                .then(() => invalidateReceiverQueries())
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/receivers'));

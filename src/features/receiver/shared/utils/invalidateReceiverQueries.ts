@@ -1,18 +1,15 @@
-import {
-    getFindReceiverListQueryKey,
-    getFindReceiverQueryKey,
-    getFindTotalReceiversQueryKey,
-    getSearchReceiversQueryKey,
-} from '@/api/orval/generated/endpoints/receiver';
-import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { queryClient } from '@/app/providers/QueryProvider';
 
-export function invalidateReceiverQueries(id?: string) {
-    return Promise.all([
-        queryClient.invalidateQueries({ queryKey: getFindReceiverListQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getFindTotalReceiversQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getSearchReceiversQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
-        id && queryClient.invalidateQueries({ queryKey: getFindReceiverQueryKey(id) }),
-    ]);
+const RECEIVER_API_PATH = '/v1/api/receivers';
+
+export function invalidateReceiverQueries() {
+    return queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => {
+            const key = queryKey[0];
+            return (
+                typeof key === 'string' &&
+                (key === RECEIVER_API_PATH || key.startsWith(RECEIVER_API_PATH))
+            );
+        },
+    });
 }

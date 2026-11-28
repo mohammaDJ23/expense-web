@@ -26,7 +26,7 @@ function DeleteBillButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateBillQueries(id))
+                .then(() => invalidateBillQueries())
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/bills'));

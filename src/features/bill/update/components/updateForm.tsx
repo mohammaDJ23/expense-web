@@ -61,7 +61,7 @@ function UpdateForm({ bill }: Readonly<IProps>): ReactElement {
 
             request
                 .mutateAsync({ data })
-                .then(() => invalidateBillQueries(id))
+                .then(() => invalidateBillQueries())
                 .then(() => form.reset())
                 .then(() => request.reset())
                 .then(() => navigate(`/bills/${id}`));

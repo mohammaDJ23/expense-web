@@ -12,7 +12,7 @@ export const updateBillSchema = z.object({
     purchasedAt: dateSchema,
     receiverId: idSchema,
     locationId: idSchema,
-    consumerIds: z.array(idSchema),
+    consumerIds: z.array(idSchema).min(1, 'Insert at leaset one consumer'),
 });
 
 export type TUpdateBillSchema = z.infer<typeof updateBillSchema>;
