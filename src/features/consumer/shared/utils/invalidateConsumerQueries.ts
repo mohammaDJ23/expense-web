@@ -1,18 +1,15 @@
-import {
-    getFindConsumerListQueryKey,
-    getFindConsumerQueryKey,
-    getFindTotalConsumersQueryKey,
-    getSearchConsumersQueryKey,
-} from '@/api/orval/generated/endpoints/consumer';
-import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { queryClient } from '@/app/providers/QueryProvider';
 
-export function invalidateConsumerQueries(id?: string) {
-    return Promise.all([
-        queryClient.invalidateQueries({ queryKey: getFindConsumerListQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getFindTotalConsumersQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getSearchConsumersQueryKey() }),
-        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
-        id && queryClient.invalidateQueries({ queryKey: getFindConsumerQueryKey(id) }),
-    ]);
+const CONSUMER_API_PATH = '/v1/api/consumers';
+
+export function invalidateConsumerQueries() {
+    return queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => {
+            const key = queryKey[0];
+            return (
+                typeof key === 'string' &&
+                (key === CONSUMER_API_PATH || key.startsWith(CONSUMER_API_PATH))
+            );
+        },
+    });
 }
