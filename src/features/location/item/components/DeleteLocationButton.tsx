@@ -26,7 +26,7 @@ function DeleteLocationButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateLocationQueries(id))
+                .then(() => invalidateLocationQueries())
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/locations'));
