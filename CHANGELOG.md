@@ -1,3 +1,14 @@
+## [1.25.2](https://github.com/mohammaDJ23/expense-web/compare/v1.25.1...v1.25.2) (2026-11-28)
+
+### 🔧 Improvements
+
+- update the skeletons height ([fa21567](https://github.com/mohammaDJ23/expense-web/commit/fa2156760385cf046e817e8cd8cda1ded1d7b2f6))
+
+### 🔧 Chores
+
+- update nginx image ([0960615](https://github.com/mohammaDJ23/expense-web/commit/096061556f5dade0f7bf991ba8d01426ba67ffad))
+- update the skeletons height ([6d85253](https://github.com/mohammaDJ23/expense-web/commit/6d852535014adb6e01140603f8fb7ab8b9024ad5))
+
 ## [1.25.1](https://github.com/mohammaDJ23/expense-web/compare/v1.25.0...v1.25.1) (2026-11-28)
 
 ### 🔧 Chores
