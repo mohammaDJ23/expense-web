@@ -1,3 +1,9 @@
+## [1.25.1](https://github.com/mohammaDJ23/expense-web/compare/v1.25.0...v1.25.1) (2026-11-28)
+
+### 🔧 Chores
+
+- update libxml2 ([43b73f4](https://github.com/mohammaDJ23/expense-web/commit/43b73f47457319e756a70edfe3506572e8cf85ea))
+
 ## [1.25.0](https://github.com/mohammaDJ23/expense-web/compare/v1.24.0...v1.25.0) (2026-11-28)
 
 ### ✨ Features
