@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 
 import { useUpdateReceiver } from '@/api/orval/generated/endpoints/receiver';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import { invalidateReceiverQueries } from '@/features/receiver/shared/utils/invalidateReceiverQueries';
 import {
@@ -24,6 +26,7 @@ interface IProps {
 }
 
 function UpdateForm({ receiver }: Readonly<IProps>): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -53,7 +56,13 @@ function UpdateForm({ receiver }: Readonly<IProps>): ReactElement {
 
             request
                 .mutateAsync({ data })
-                .then(() => Promise.all([invalidateReceiverQueries(), invalidateBillQueries()]))
+                .then(() =>
+                    Promise.all([
+                        invalidateReceiverQueries(),
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => form.reset())
                 .then(() => request.reset())
                 .then(() => navigate(`/receivers/${id}`));

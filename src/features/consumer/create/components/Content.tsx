@@ -1,9 +1,11 @@
 import { useCallback, type ReactElement, type SubmitEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { useCreateConsumer } from '@/api/orval/generated/endpoints/consumer';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import {
     createConsumerSchema,
     type TCreateConsumerSchema,
@@ -17,6 +19,7 @@ import FormController from '@/features/shared/components/molecules/FormControlle
 import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 
 function Content(): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
 
     const request = useCreateConsumer();
@@ -43,7 +46,12 @@ function Content(): ReactElement {
             request
                 .mutateAsync({ data })
                 .then(() => form.reset())
-                .then(() => invalidateConsumerQueries());
+                .then(() =>
+                    Promise.all([
+                        invalidateConsumerQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                );
         })();
     };
 

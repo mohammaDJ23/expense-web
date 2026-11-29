@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router';
 
 import { useDeleteBill } from '@/api/orval/generated/endpoints/bill';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import Button from '@/features/shared/components/atoms/Button';
 import Message from '@/features/shared/components/atoms/Message';
@@ -12,6 +14,7 @@ import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 function DeleteBillButton(): ReactElement {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -26,12 +29,17 @@ function DeleteBillButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateBillQueries())
+                .then(() =>
+                    Promise.all([
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/bills'));
         }
-    }, [request, isPending, id, navigate]);
+    }, [request, isPending, id, queryClient, navigate]);
 
     useEffect(() => {
         if (!isOpen && !isPending) {

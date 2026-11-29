@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 
 import { useUpdateLocation } from '@/api/orval/generated/endpoints/location';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import { invalidateLocationQueries } from '@/features/location/shared/utils/invalidateLocationQueries';
 import {
@@ -24,6 +26,7 @@ interface IProps {
 }
 
 function UpdateForm({ location }: Readonly<IProps>): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -53,7 +56,13 @@ function UpdateForm({ location }: Readonly<IProps>): ReactElement {
 
             request
                 .mutateAsync({ data })
-                .then(() => Promise.all([invalidateLocationQueries(), invalidateBillQueries()]))
+                .then(() =>
+                    Promise.all([
+                        invalidateLocationQueries(),
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => form.reset())
                 .then(() => request.reset())
                 .then(() => navigate(`/locations/${id}`));

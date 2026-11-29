@@ -1,9 +1,11 @@
 import { useCallback, type ReactElement, type SubmitEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { useCreateBill } from '@/api/orval/generated/endpoints/bill';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import {
     createBillSchema,
     type TCreateBillSchema,
@@ -21,6 +23,7 @@ import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 
 function Content(): ReactElement {
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
 
     const request = useCreateBill();
     const isPending = request.isPending;
@@ -51,7 +54,12 @@ function Content(): ReactElement {
             request
                 .mutateAsync({ data })
                 .then(() => form.reset())
-                .then(() => invalidateBillQueries());
+                .then(() =>
+                    Promise.all([
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                );
         })();
     };
 

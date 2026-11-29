@@ -1,9 +1,11 @@
 import { useCallback, type ReactElement, type SubmitEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { useCreateReceiver } from '@/api/orval/generated/endpoints/receiver';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import {
     createReceiverSchema,
     type TCreateReceiverSchema,
@@ -17,6 +19,7 @@ import FormController from '@/features/shared/components/molecules/FormControlle
 import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 
 function Content(): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
 
     const request = useCreateReceiver();
@@ -43,7 +46,12 @@ function Content(): ReactElement {
             request
                 .mutateAsync({ data })
                 .then(() => form.reset())
-                .then(() => invalidateReceiverQueries());
+                .then(() =>
+                    Promise.all([
+                        invalidateReceiverQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                );
         })();
     };
 
