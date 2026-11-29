@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router';
 
 import { useDeleteLocation } from '@/api/orval/generated/endpoints/location';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateLocationQueries } from '@/features/location/shared/utils/invalidateLocationQueries';
 import Button from '@/features/shared/components/atoms/Button';
 import Message from '@/features/shared/components/atoms/Message';
@@ -12,6 +14,7 @@ import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 function DeleteLocationButton(): ReactElement {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -26,12 +29,17 @@ function DeleteLocationButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => invalidateLocationQueries())
+                .then(() =>
+                    Promise.all([
+                        invalidateLocationQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/locations'));
         }
-    }, [request, isPending, id, navigate]);
+    }, [request, isPending, id, queryClient, navigate]);
 
     useEffect(() => {
         if (!isOpen && !isPending) {

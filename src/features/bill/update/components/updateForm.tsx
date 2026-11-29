@@ -1,9 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 
 import { useUpdateBill } from '@/api/orval/generated/endpoints/bill';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import ConsumersSelector from '@/features/bill/shared/components/ConsumersSelector';
 import LocationSelector from '@/features/bill/shared/components/LocationSelector';
 import ReceiverSelector from '@/features/bill/shared/components/ReceiverSelector';
@@ -27,6 +29,7 @@ interface IProps {
 }
 
 function UpdateForm({ bill }: Readonly<IProps>): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -61,7 +64,12 @@ function UpdateForm({ bill }: Readonly<IProps>): ReactElement {
 
             request
                 .mutateAsync({ data })
-                .then(() => invalidateBillQueries())
+                .then(() =>
+                    Promise.all([
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => form.reset())
                 .then(() => request.reset())
                 .then(() => navigate(`/bills/${id}`));

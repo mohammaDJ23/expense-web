@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 
 import { useUpdateConsumer } from '@/api/orval/generated/endpoints/consumer';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import { invalidateConsumerQueries } from '@/features/consumer/shared/utils/invalidateConsumerQueries';
 import {
@@ -24,6 +26,7 @@ interface IProps {
 }
 
 function UpdateForm({ consumer }: Readonly<IProps>): ReactElement {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -53,7 +56,13 @@ function UpdateForm({ consumer }: Readonly<IProps>): ReactElement {
 
             request
                 .mutateAsync({ data })
-                .then(() => Promise.all([invalidateConsumerQueries(), invalidateBillQueries()]))
+                .then(() =>
+                    Promise.all([
+                        invalidateConsumerQueries(),
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => form.reset())
                 .then(() => request.reset())
                 .then(() => navigate(`/consumers/${id}`));

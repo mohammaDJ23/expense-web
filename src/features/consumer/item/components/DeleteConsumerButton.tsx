@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router';
 
 import { useDeleteConsumer } from '@/api/orval/generated/endpoints/consumer';
+import { getGlobalSearchQueryKey } from '@/api/orval/generated/endpoints/search';
 import { invalidateBillQueries } from '@/features/bill/shared/utils/invalidateBillQueries';
 import { invalidateConsumerQueries } from '@/features/consumer/shared/utils/invalidateConsumerQueries';
 import Button from '@/features/shared/components/atoms/Button';
@@ -13,6 +15,7 @@ import { getApiErrorMessage } from '@/features/shared/utils/getApiErrorMessage';
 function DeleteConsumerButton(): ReactElement {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const params = useParams();
 
@@ -27,12 +30,18 @@ function DeleteConsumerButton(): ReactElement {
 
             request
                 .mutateAsync({ id })
-                .then(() => Promise.all([invalidateConsumerQueries(), invalidateBillQueries()]))
+                .then(() =>
+                    Promise.all([
+                        invalidateConsumerQueries(),
+                        invalidateBillQueries(),
+                        queryClient.invalidateQueries({ queryKey: getGlobalSearchQueryKey() }),
+                    ]),
+                )
                 .then(() => setIsOpen(false))
                 .then(() => request.reset())
                 .then(() => navigate('/consumers'));
         }
-    }, [request, isPending, id, navigate]);
+    }, [request, isPending, id, queryClient, navigate]);
 
     useEffect(() => {
         if (!isOpen && !isPending) {
