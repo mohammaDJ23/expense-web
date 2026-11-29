@@ -1,6 +1,6 @@
 import { cx, tv, type VariantProps } from 'tailwind-variants/lite';
 
-import type { ComponentPropsWithoutRef, ReactElement } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 const inputVariants = tv({
     slots: {
@@ -38,7 +38,7 @@ const inputVariants = tv({
 });
 
 interface IProps
-    extends Omit<ComponentPropsWithoutRef<'input'>, 'size'>, VariantProps<typeof inputVariants> {}
+    extends Omit<ComponentPropsWithRef<'input'>, 'size'>, VariantProps<typeof inputVariants> {}
 
 function Input({ size, className, ...props }: Readonly<IProps>): ReactElement {
     const { wrapper, input } = inputVariants({ size });
