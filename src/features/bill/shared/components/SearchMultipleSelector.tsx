@@ -4,6 +4,7 @@ import { useDebouncedCallback } from 'use-debounce';
 
 import Badge from '@/features/shared/components/atoms/Badge';
 import Input from '@/features/shared/components/atoms/Input';
+import { MIN_SEARCH_LENGTH, SEARCH_TIME_DELAY } from '@/features/shared/constants';
 
 import SearchResult from './SearchResult';
 
@@ -26,9 +27,6 @@ interface IProps<TData, TResponse> {
     onSearchChange: (search: string) => void;
     api: () => TResponse;
 }
-
-const WAIT = 400;
-const MIN_SEARCH_LENGTH = 2;
 
 function SearchMultipleSelector<TData extends IDefaultData, TResponse = unknown>({
     name,
@@ -68,7 +66,7 @@ function SearchMultipleSelector<TData extends IDefaultData, TResponse = unknown>
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search, disabled]);
 
-    const debouncedApi = useDebouncedCallback(api, WAIT);
+    const debouncedApi = useDebouncedCallback(api, SEARCH_TIME_DELAY);
 
     const onChange = useCallback(
         (event: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
