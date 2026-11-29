@@ -1,3 +1,16 @@
+## [1.26.0](https://github.com/mohammaDJ23/expense-web/compare/v1.25.2...v1.26.0) (2026-11-29)
+
+### ✨ Features
+
+- add the search page ([e2c73e3](https://github.com/mohammaDJ23/expense-web/commit/e2c73e38d39b812fe5d8dfdf47733cada51b7399))
+
+### 🔧 Chores
+
+- invalidate search api ([0bdc6cd](https://github.com/mohammaDJ23/expense-web/commit/0bdc6cd2857cb888b4e9de7259534a8b06e5ab7b))
+- reuse the bill card ([f74f287](https://github.com/mohammaDJ23/expense-web/commit/f74f287c39eb359fe1e6d6af4b26435ba8b80a5f))
+- reuse the entity card ([a0bc9b3](https://github.com/mohammaDJ23/expense-web/commit/a0bc9b3d3ec9c9e7a4c838156d1bfc01af7fa6b9))
+- reuse the search constants ([010e1d0](https://github.com/mohammaDJ23/expense-web/commit/010e1d00a1984d1a769161a775c7c6e5790c356f))
+
 ## [1.25.2](https://github.com/mohammaDJ23/expense-web/compare/v1.25.1...v1.25.2) (2026-11-28)
 
 ### 🔧 Improvements
