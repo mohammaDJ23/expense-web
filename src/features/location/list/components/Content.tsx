@@ -54,7 +54,7 @@ function Content(): ReactNode {
         return (
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
                 {request.items.map((item) => (
-                    <Item key={item.id} {...item} />
+                    <Item key={item.id} location={item} />
                 ))}
                 {request.isFetchingNextPage &&
                     Array.from({ length: 3 }).map((_, index) => (
