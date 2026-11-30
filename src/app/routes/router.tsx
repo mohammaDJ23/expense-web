@@ -10,6 +10,7 @@ import { receiverRoutes } from '@/features/receiver/routes';
 import { searchRoute } from '@/features/search/route';
 import ErrorPage from '@/features/shared/components/molecules/ErrorPage';
 import SpinnerPage from '@/features/shared/components/molecules/SpinnerPage';
+import { userRoutes } from '@/features/user/routes';
 
 export const router = createBrowserRouter([
     {
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
             consumerRoutes,
             receiverRoutes,
             searchRoute,
+            userRoutes,
             notFoundRoute,
         ],
     },
