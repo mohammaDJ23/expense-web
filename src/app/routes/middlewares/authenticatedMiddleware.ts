@@ -3,8 +3,9 @@ import { redirect, type MiddlewareFunction } from 'react-router';
 
 import { findMe, getFindMeQueryOptions } from '@/api/orval/generated/endpoints/user';
 import { queryClient } from '@/app/providers/QueryProvider';
+import { userContext } from '@/features/shared/contexts/userContext';
 
-export const authenticatedMiddleware: MiddlewareFunction = async (_, next) => {
+export const authenticatedMiddleware: MiddlewareFunction = async ({ context }, next) => {
     try {
         const request = await queryClient.query({
             ...getFindMeQueryOptions(),
@@ -16,6 +17,8 @@ export const authenticatedMiddleware: MiddlewareFunction = async (_, next) => {
         const isAuthenticated = Boolean(request.data?.data?.id) && request.status !== 401;
 
         if (isAuthenticated) {
+            context.set(userContext, request.data.data);
+
             return await next();
         }
 
