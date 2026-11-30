@@ -1,3 +1,9 @@
+## [1.27.0](https://github.com/mohammaDJ23/expense-web/compare/v1.26.0...v1.27.0) (2026-11-30)
+
+### ✨ Features
+
+- add the user list page ([9c6ae29](https://github.com/mohammaDJ23/expense-web/commit/9c6ae291b315c48533a997d28ccf5335ab72b9bc))
+
 ## [1.26.0](https://github.com/mohammaDJ23/expense-web/compare/v1.25.2...v1.26.0) (2026-11-29)
 
 ### ✨ Features
