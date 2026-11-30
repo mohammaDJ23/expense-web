@@ -32,9 +32,12 @@ function Item({ user }: Readonly<IProps>): ReactElement {
 
     const onInfoClick = useCallback(
         (entity: typeof userEntity) => {
+            if (user.id === entity.id) {
+                return navigate('/users/me');
+            }
             navigate(`/users/${entity.id}`);
         },
-        [navigate],
+        [navigate, user],
     );
 
     return <EntityCard entity={userEntity} onInfoClick={onInfoClick} />;
