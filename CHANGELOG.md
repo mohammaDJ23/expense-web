@@ -1,3 +1,9 @@
+## [1.27.2](https://github.com/mohammaDJ23/expense-web/compare/v1.27.1...v1.27.2) (2026-11-30)
+
+### 🔧 Chores
+
+- update the list skeletons height ([198695e](https://github.com/mohammaDJ23/expense-web/commit/198695ec0ff112e3e59e931ff1b2ff85613a3b40))
+
 ## [1.27.1](https://github.com/mohammaDJ23/expense-web/compare/v1.27.0...v1.27.1) (2026-11-30)
 
 ### 🔧 Chores
