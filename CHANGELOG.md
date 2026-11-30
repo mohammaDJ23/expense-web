@@ -1,3 +1,10 @@
+## [1.27.1](https://github.com/mohammaDJ23/expense-web/compare/v1.27.0...v1.27.1) (2026-11-30)
+
+### 🔧 Chores
+
+- add the sticky position to the labels ([a8b43d3](https://github.com/mohammaDJ23/expense-web/commit/a8b43d3855239db1a0ca6acf2940a56b73014b60))
+- add the user me page details ([dc1aeac](https://github.com/mohammaDJ23/expense-web/commit/dc1aeac82c6cf1454c880fba1953f9411625e394))
+
 ## [1.27.0](https://github.com/mohammaDJ23/expense-web/compare/v1.26.0...v1.27.0) (2026-11-30)
 
 ### ✨ Features
