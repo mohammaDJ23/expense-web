@@ -20,10 +20,11 @@ import { cx } from 'tailwind-variants';
 import { useFindMe } from '@/api/orval/generated/endpoints/user';
 import AppName from '@/features/shared/components/atoms/AppName';
 import Icon from '@/features/shared/components/atoms/Icon';
-import Image from '@/features/shared/components/atoms/Image';
 import Typography from '@/features/shared/components/atoms/Typography';
 import { UserRoles } from '@/features/shared/enums/userRole';
 import { getApiResponse } from '@/features/shared/utils/getApiResponse';
+
+import Avatar from './Avatar';
 
 interface INavigationItem {
     label: string;
@@ -116,14 +117,15 @@ function MainSidebar({ onItemClick = () => {} }: Readonly<IProps>): ReactElement
             {(name || avatar) && (
                 <div className="shrink-0 border-t border-border p-4">
                     <div className="flex shrink-0 items-center gap-3">
-                        <Link
-                            to={id ? `/users/${id}` : location.pathname}
-                            className="flex size-10 items-center justify-center rounded-full bg-background overflow-hidden"
-                        >
+                        <Link to={id ? `/users/me` : location.pathname}>
                             {avatar ? (
-                                <Image src={avatar} alt="avatar" className="bg-background" />
+                                <Avatar src={avatar} />
                             ) : (
-                                name && <Typography>{name}</Typography>
+                                name && (
+                                    <div className="flex size-10 items-center justify-center rounded-full bg-background overflow-hidden">
+                                        <Typography>{name}</Typography>
+                                    </div>
+                                )
                             )}
                         </Link>
                     </div>

@@ -1,5 +1,6 @@
 import { authenticatedMiddleware } from '@/app/routes/middlewares/authenticatedMiddleware';
 import { listRoute } from '@/features/user/list/route';
+import { meRoute } from '@/features/user/me/route';
 
 import type { RouteObject } from 'react-router';
 
@@ -11,5 +12,5 @@ export const userRoutes: RouteObject = {
 
         return { Component: Page };
     },
-    children: [listRoute],
+    children: [listRoute, meRoute],
 };
