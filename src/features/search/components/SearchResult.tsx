@@ -1,6 +1,7 @@
 import { memo, useCallback, type ReactElement } from 'react';
 import { useNavigate } from 'react-router';
 
+import Card from '@/features/shared/components/atoms/Card';
 import Typography from '@/features/shared/components/atoms/Typography';
 import BillCard from '@/features/shared/components/molecules/BillCard';
 import EntityCard from '@/features/shared/components/molecules/EntityCard';
@@ -49,7 +50,9 @@ function SearchResult({ data }: Readonly<IProps>): ReactElement {
         <div className="flex flex-col gap-4">
             {isBillsExist && (
                 <div className="flex flex-col gap-4">
-                    <Typography className="text-center">Bills</Typography>
+                    <Card className="p-0! px-8! py-1! z-10 sticky bottom-4 top-0 left-1/2 -translate-x-1/2 w-max">
+                        <Typography className="text-center">Bills</Typography>
+                    </Card>
                     {data.bills.map((bill) => (
                         <BillCard key={bill.id} bill={bill} />
                     ))}
@@ -57,7 +60,9 @@ function SearchResult({ data }: Readonly<IProps>): ReactElement {
             )}
             {isConsumersExist && (
                 <div className="flex flex-col gap-4">
-                    <Typography className="text-center">Consumers</Typography>
+                    <Card className="p-0! px-8! py-1! z-10 sticky bottom-4 top-0 left-1/2 -translate-x-1/2 w-max">
+                        <Typography className="text-center">Consumers</Typography>
+                    </Card>
                     {data.consumers.map((consumer) => (
                         <EntityCard
                             onInfoClick={onConsumerInfoClick}
@@ -69,7 +74,9 @@ function SearchResult({ data }: Readonly<IProps>): ReactElement {
             )}
             {isLocationsExist && (
                 <div className="flex flex-col gap-4">
-                    <Typography className="text-center">Locations</Typography>
+                    <Card className="p-0! px-8! py-1! z-10 sticky bottom-4 top-0 left-1/2 -translate-x-1/2 w-max">
+                        <Typography className="text-center">Locations</Typography>
+                    </Card>
                     {data.locations.map((location) => (
                         <EntityCard
                             onInfoClick={onLocationInfoClick}
@@ -81,7 +88,9 @@ function SearchResult({ data }: Readonly<IProps>): ReactElement {
             )}
             {isReceiversExist && (
                 <div className="flex flex-col gap-4">
-                    <Typography className="text-center">Receivers</Typography>
+                    <Card className="p-0! px-8! py-1! z-10 sticky bottom-4 top-0 left-1/2 -translate-x-1/2 w-max">
+                        <Typography className="text-center">Receivers</Typography>
+                    </Card>
                     {data.receivers.map((receiver) => (
                         <EntityCard
                             onInfoClick={onReceiverInfoClick}
