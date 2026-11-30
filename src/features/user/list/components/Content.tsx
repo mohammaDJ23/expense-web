@@ -67,7 +67,7 @@ function Content(): ReactNode {
                 ))}
                 {listRequest.isFetchingNextPage &&
                     Array.from({ length: 3 }).map((_, index) => (
-                        <Skeleton key={index} className="min-h-38 w-full" />
+                        <Skeleton key={index} className="min-h-[56.5px] w-full" />
                     ))}
                 {listRequest.hasNextPage && <div ref={ref}></div>}
             </div>
